@@ -65,17 +65,18 @@ export function JournalShell({
       <div className="flex min-h-screen flex-col">
         {/* Desktop & Mobile Top Navigation */}
         <header className="sticky top-0 z-40 border-b border-border-soft bg-ivory/90 backdrop-blur-md">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <Link
               href="/"
-              className="group flex items-center gap-2.5 text-forest"
+              prefetch={false}
+              className="group flex shrink-0 items-center gap-2.5 text-forest"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-sage/60 bg-cream text-forest shadow-xs transition group-hover:bg-sage/20">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-sage/60 bg-cream text-forest shadow-xs transition group-hover:bg-sage/20">
                 <span className="font-serif-editorial text-lg font-semibold italic">
                   O
                 </span>
               </span>
-              <div>
+              <div className="whitespace-nowrap">
                 <span className="block font-serif-editorial text-xl font-semibold leading-none tracking-tight text-forest">
                   {spaceTitle}
                 </span>
@@ -88,7 +89,7 @@ export function JournalShell({
             {/* Desktop Horizontal Nav */}
             <nav
               aria-label="Primary navigation"
-              className="hidden items-center gap-1 lg:flex"
+              className="hidden items-center gap-0.5 lg:flex"
             >
               {NAV_ITEMS.map((item) => {
                 const active =
@@ -99,8 +100,9 @@ export function JournalShell({
                   <Link
                     key={item.href}
                     href={item.href}
+                    prefetch={false}
                     className={cn(
-                      "relative rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
+                      "relative whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm",
                       active
                         ? "bg-forest text-cream"
                         : "text-charcoal/75 hover:bg-beige/70 hover:text-forest"
@@ -112,12 +114,12 @@ export function JournalShell({
               })}
             </nav>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="hidden items-center gap-1.5 rounded-full border border-border-soft bg-cream px-3 py-1.5 text-xs font-medium text-charcoal/80 transition hover:border-sage hover:bg-beige/50 sm:inline-flex"
+                className="hidden whitespace-nowrap items-center gap-1.5 rounded-full border border-border-soft bg-cream px-3 py-1.5 text-xs font-medium text-charcoal/80 transition hover:border-sage hover:bg-beige/50 sm:inline-flex"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>{loggingOut ? "Leaving..." : "Lock Journal"}</span>
@@ -161,6 +163,7 @@ export function JournalShell({
                     <Link
                       key={item.href}
                       href={item.href}
+                      prefetch={false}
                       onClick={() => setMobileMenuOpen(false)}
                       className={cn(
                         "flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium transition",
@@ -221,6 +224,7 @@ export function JournalShell({
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={false}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
                     "flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[11px] font-medium transition",

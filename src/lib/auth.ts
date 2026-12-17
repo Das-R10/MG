@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { AuthUser } from "@/types/journal";
@@ -90,7 +91,7 @@ export function verifySessionToken(token: string | undefined): AuthUser | null {
   }
 }
 
-export async function getCurrentUser(): Promise<AuthUser | null> {
+export const getCurrentUser = cache(async (): Promise<AuthUser | null> => {
   const cookieStore = await cookies();
   if (isSupabaseConfigured()) {
     // Dynamic import only when Supabase env vars are set
@@ -99,7 +100,7 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
   }
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   return verifySessionToken(token);
-}
+});
 
 export async function requirePageUser(): Promise<AuthUser> {
   const user = await getCurrentUser();

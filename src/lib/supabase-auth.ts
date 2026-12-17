@@ -61,17 +61,10 @@ export async function getSupabaseSessionUser(
 
     if (!role) return null;
 
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("display_name")
-      .eq("id", user.id)
-      .maybeSingle();
-
     return {
       id: user.id,
       email: user.email,
       displayName:
-        profile?.display_name ||
         (user.user_metadata?.display_name as string) ||
         user.email.split("@")[0],
       role,

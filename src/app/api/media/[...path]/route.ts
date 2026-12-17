@@ -46,20 +46,17 @@ export async function GET(
     const { cookies } = await import("next/headers");
     const { createSupabaseServerClient } = await import("@/lib/supabase-auth");
     const supabase = createSupabaseServerClient(await cookies());
-    // Authenticated SSR client enforces Storage RLS directly at Supabase Storage
+    // Issue a short-lived (5 min) signed URL via the user's authenticated client (enforcing Storage RLS)
     const { data, error } = await supabase.storage
       .from(bucketRaw)
-      .download(objectPath);
-    if (error || !data) {
+      .createSignedUrl(objectPath, 300);
+    if (error || !data?.signedUrl) {
       return NextResponse.json({ error: "Media not found" }, { status: 404 });
     }
-    const buf = Buffer.from(await data.arrayBuffer());
-    const ext = path.extname(objectPath).toLowerCase();
-    return new NextResponse(buf, {
-      status: 200,
+    return NextResponse.redirect(data.signedUrl, {
+      status: 307,
       headers: {
-        "Content-Type": EXT_TO_MIME[ext] || "application/octet-stream",
-        "Cache-Control": "private, max-age=3600",
+        "Cache-Control": "private, max-age=240",
         "X-Robots-Tag": "noindex, nofollow, noarchive",
       },
     });
