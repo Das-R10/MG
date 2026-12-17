@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.env
+.env.local
+.env*.local
+.data/
+private-assets/
+*.jpeg
+*.jpg
+*.png
+*.webp
+*.tsbuildinfo
+next-env.d.ts

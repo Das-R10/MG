@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F8F6EF;
+  --color-beige: #EAE5D8;
+  --color-sage: #9BAF96;
+  --color-forest: #405747;
+  --color-olive: #858B68;
+  --color-cream: #FFFDF7;
+  --color-charcoal: #343A32;
+  --color-border-soft: #DDDCCF;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    background-color: #F8F6EF;
+    color: #343A32;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F8F6EF;
+    color: #343A32;
+    font-family: "DM Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Subtle archival paper grain texture */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+.journal-card {
+  background-color: #FFFDF7;
+  border: 1px solid #DDDCCF;
+  box-shadow: 0 10px 30px -14px rgba(52, 58, 50, 0.12);
+}
+
+.polaroid-frame {
+  background-color: #FFFDF7;
+  border: 1px solid #DDDCCF;
+  box-shadow: 0 14px 32px -14px rgba(52, 58, 50, 0.18), 0 2px 6px rgba(52, 58, 50, 0.05);
+}
+
+.font-hand {
+  font-family: "Caveat", cursive;
+}
+
+.font-serif-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.notebook-paper {
+  background-color: #FFFDF7;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(221, 220, 207, 0.55) 31px,
+    rgba(221, 220, 207, 0.55) 32px
+  );
+  background-position: 0 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .journal-card,
+  .polaroid-frame {
+    box-shadow: none !important;
+    border-color: #cccccc !important;
+    background: #ffffff !important;
+  }
+}
